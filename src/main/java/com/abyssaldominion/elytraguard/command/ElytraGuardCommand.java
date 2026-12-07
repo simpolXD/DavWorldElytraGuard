@@ -9,6 +9,8 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.Locale;
+
 public class ElytraGuardCommand implements CommandExecutor {
 
     private final AbyssaldominionWorldElytraGuard plugin;
@@ -24,10 +26,14 @@ public class ElytraGuardCommand implements CommandExecutor {
             return true;
         }
 
-        String sub = args[0].toLowerCase();
+        String sub = args[0].toLowerCase(Locale.ROOT);
 
         if (sub.equals("version")) {
-            sender.sendMessage(Component.text("AbyssaldominionWorldElytraGuard v" + plugin.getPluginMeta().getVersion(), NamedTextColor.GOLD));
+            if (!sender.hasPermission("elytraguard.version")) {
+                sender.sendMessage(Component.text("You do not have permission to view the plugin version.", NamedTextColor.RED));
+                return true;
+            }
+            sender.sendMessage(Component.text("DavWorldElytraGuard v" + plugin.getPluginMeta().getVersion(), NamedTextColor.GOLD));
             sender.sendMessage(Component.text("Author: simp0ol", NamedTextColor.YELLOW));
             return true;
         }
@@ -37,7 +43,7 @@ public class ElytraGuardCommand implements CommandExecutor {
             return true;
         }
 
-        if (!sender.hasPermission("worldelytraguard.reload")) {
+        if (!sender.hasPermission("elytraguard.reload") && !sender.hasPermission("worldelytraguard.reload")) {
             sender.sendMessage(Component.text("You do not have permission to use this command.", NamedTextColor.RED));
             return true;
         }

@@ -1,25 +1,21 @@
 name: AbyssaldominionWorldElytraGuard
-version: '1.0.0'
+version: '1.0.1'
 main: com.abyssaldominion.elytraguard.AbyssaldominionWorldElytraGuard
 api-version: '26.2'
+description: DavWorldElytraGuard restricts Elytra usage in configured worlds.
 
 commands:
   elytraguard:
-    description: Main command for AbyssaldominionWorldElytraGuard
+    description: Manage DavWorldElytraGuard
     usage: /<command> reload | version
-    permission: elytraguard.reload
-    permission-message: You do not have permission to use this command.
-
-    version:
-      description: Show the plugin version and author
-      usage: /elytraguard version
-      permission: elytraguard.version
-      permission-message: You do not have permission to view the plugin version.
 
 permissions:
   elytraguard.reload:
     description: Allows reloading the plugin configuration
     default: op
+  worldelytraguard.reload:
+    description: Legacy alias for elytraguard.reload
+    default: false
   elytraguard.version:
     description: Allows viewing the plugin version
     default: true
