@@ -1,5 +1,7 @@
 # DavWorldElytraGuard
 
+<img src="assets/dav-worldelytraguard-icon.webp" width="96" height="96" alt="DavWorldElytraGuard icon">
+
 Restrict Elytra equipment and flight in named worlds without changing the rules elsewhere.
 
 | Build detail | Value |
